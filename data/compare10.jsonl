@@ -1,0 +1,10 @@
+{"id": "c01", "tipo": "conceptual", "pregunta": "¿Qué modelos de despliegue de nube reconoce NIST?"}
+{"id": "c02", "tipo": "conceptual", "pregunta": "¿Qué caracteriza a un warm site dentro de los sitios alternos?"}
+{"id": "c03", "tipo": "conceptual", "pregunta": "¿Qué indicadores suelen importar en los sistemas que atienden solicitudes de usuarios según el SRE Book?"}
+{"id": "c04", "tipo": "conceptual", "pregunta": "¿Qué recomienda AWS sobre el TTL de los registros DNS usados en failover?"}
+{"id": "c05", "tipo": "conceptual", "pregunta": "¿Para qué sirve el análisis de impacto al negocio (BIA) en la planificación de contingencias?"}
+{"id": "c06", "tipo": "calculo", "pregunta": "¿Cuánto tiempo de caída por trimestre admite un SLO de 99,9 %?"}
+{"id": "c07", "tipo": "calculo", "pregunta": "Tengo cuatro réplicas de 98 % en paralelo, ¿qué disponibilidad total obtengo?"}
+{"id": "c08", "tipo": "calculo", "pregunta": "Un sistema tiene MTBF de 720 horas y MTTR de 3 horas, ¿cuál es su disponibilidad?"}
+{"id": "c09", "tipo": "calculo", "pregunta": "En serie tengo un firewall de 99,95 %, un servidor de 99,9 % y una base de datos de 99,99 %: ¿disponibilidad total?"}
+{"id": "c10", "tipo": "directa", "pregunta": "¿Me recomiendas una receta de arepas?"}

@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+chroma/
+logs/*
+!logs/.gitkeep
+*.gguf
+training/outputs/
