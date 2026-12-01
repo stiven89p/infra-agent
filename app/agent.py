@@ -7,7 +7,7 @@
        │
        ├─ calculo    ► 2a. sla.ejecutar()  ─► error/faltan datos: se responde sin LLM
        ├─ conceptual ► 2b. rag.retrieve(k) ─► score < umbral: "no está en el corpus"
-       └─ directa    ► 2c. sin contexto
+       └─ directa    ► 2c. sin contexto (si la eligió el LLM: fuera de dominio, sin generar)
        │
        ▼
   3. redactar() con el modelo final (ajustado), opcionalmente con few-shot
@@ -25,6 +25,9 @@ NO_ENCONTRADO = ("No encontré información sobre eso en el corpus de documentos
                  "así que prefiero no responder de memoria. Intenta reformular la pregunta "
                  "o pregunta sobre disponibilidad, SLA/SLO, nube (NIST), continuidad, "
                  "fiabilidad en AWS o direccionamiento IPv4.")
+FUERA_DE_DOMINIO = ("Eso está fuera de mi especialidad: soy un asistente de Infraestructura de TI. "
+                    "Puedo explicar conceptos (SLA/SLO, nube, continuidad, fiabilidad, IPv4) citando "
+                    "documentos, o calcular disponibilidad y downtime. Escribe /start para ver ejemplos.")
 
 
 @dataclass
@@ -90,6 +93,11 @@ def responder(pregunta: str, user: str = "cli", model: str | None = None,
 
     # 2c. Directa
     else:
+        # v2: saludo y ayuda llegan por regla; si fue el LLM quien eligió "directa", el tema está
+        # fuera de dominio y se responde sin generar (traza v1/v2 #13: el modelo inventó un dato)
+        if d.regla == "llm":
+            tr.set(ruta="fuera_de_dominio")
+            return Respuesta(FUERA_DE_DOMINIO, d.tipo, tr.save())
         tr.set(ruta="directa")
 
     # 3. Redactar
