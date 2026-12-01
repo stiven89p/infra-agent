@@ -12,7 +12,7 @@ Cada consulta deja una línea JSON en `logs/traces.jsonl` (`app/tracing.py`) con
 
 | Archivo | Contenido |
 |---|---|
-| [traces_v1.md](traces_v1.md) / [traces_v1.jsonl](traces_v1.jsonl) | 13 conversaciones con el **clasificador v1** (commit `bc11478`) |
+| [traces_v1.md](traces_v1.md) / [traces_v1.jsonl](traces_v1.jsonl) | 13 conversaciones con el **clasificador v1** (commit `a160e60`) |
 | [traces_v2_correccion.md](traces_v2_correccion.md) | Las 6 conversaciones afectadas, repetidas con el **clasificador v2** |
 | [traces_v2_fuera_dominio.md](traces_v2_fuera_dominio.md) | La #13 tras la segunda corrección (fuera de dominio sin generar) |
 

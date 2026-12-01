@@ -75,6 +75,20 @@ Procedimiento seguido para que ninguna pregunta de evaluación ni de comparació
 3. **Verificación automática** (`eval/check_leakage.py`). Compara los 105 × 30 pares y falla si encuentra uno de estos casos: coincidencia literal normalizada, Jaccard de trigramas de palabras ≥ 0,5, coseno `bge-m3` ≥ 0,90, o el mismo conjunto de números con coseno ≥ 0,75. Este último caso existe porque una pregunta de cálculo con otros números es otro problema, no una reformulación. Los pares con coseno entre 0,80 y 0,90 se revisan a mano. El reporte queda en `eval/results/leakage_report.md`.
 4. Los ejemplos de cálculo del dataset evitan las combinaciones de la comparación (99,9 % por trimestre, 4 × 98 % en paralelo, MTBF 720/MTTR 3, firewall/servidor/BD en serie).
 
+## Resultados obtenidos
+
+Medidos en desarrollo (Docker Desktop, 12 hilos de CPU, sin GPU) con el modelo base. Faltan las filas del modelo ajustado y la latencia en el VPS.
+
+| Entregable | Resultado | Archivo |
+|---|---|---|
+| Recuperación, k = 4 | **19 / 20** preguntas con el fragmento correcto en el top-4 (hit@1 = 14/20, MRR@8 = 0,81) | [retrieval.md](eval/results/retrieval.md) |
+| Separación train/eval | **0 fugas** en 3 150 pares; 7 pares revisados a mano (cálculos con otros datos) | [leakage_report.md](eval/results/leakage_report.md), [leakage_review.md](eval/results/leakage_review.md) |
+| Trazas | 13 conversaciones con el clasificador v1, 4 decisiones incorrectas y su corrección en v2 | [TRACES.md](eval/results/TRACES.md) |
+| Respaldo Ruta 2: base sin ejemplos frente a base con few-shot por tipo | **50,0 % → 89,5 %** de la rúbrica automática (F + C + H); latencia promedio **18,1 s → 41,7 s** | [compare_ruta2_fewshot.md](eval/results/compare_ruta2_fewshot.md) |
+| Ruta 1: base frente a `infra-ft` | pendiente del entrenamiento en Colab | `eval/results/compare_ruta1.md` |
+
+El few-shot mejora el formato y la citación, pero cada consulta carga unos 3 ejemplos más en el contexto: en CPU eso **duplica la latencia**. El fine-tuning busca el mismo efecto sin ese costo por consulta.
+
 ## Rutas y comparación
 
 | | Ruta 1 (principal) | Ruta 2 (respaldo) |

@@ -1,0 +1,293 @@
+{
+ "nombre": "ruta2_fewshot",
+ "versiones": {
+  "A": {
+   "modelo": "qwen2.5:3b-instruct",
+   "fewshot": "off"
+  },
+  "B": {
+   "modelo": "qwen2.5:3b-instruct",
+   "fewshot": "tipo"
+  }
+ },
+ "resumen": {
+  "A": {
+   "puntos": 19,
+   "maximo": 38,
+   "pct": 50.0,
+   "latencia_prom_s": 18.13,
+   "latencia_max_s": 41.92
+  },
+  "B": {
+   "puntos": 34,
+   "maximo": 38,
+   "pct": 89.5,
+   "latencia_prom_s": 41.66,
+   "latencia_max_s": 74.73
+  }
+ },
+ "resultados": {
+  "A": [
+   {
+    "id": "c01",
+    "tipo": "conceptual",
+    "respuesta": "El modelo de despliegue de nube reconocido por NIST es el de \"Platform as a Service\" (PaaS). Este modelo se define en el NIST Special Publication 800-145, página 6.\n\nFuentes:\n[2] (nist-sp-800-145, pág. 6)",
+    "latencia_s": 18.16,
+    "scores": {
+     "F": 0,
+     "C": 1
+    },
+    "fewshot_ids": []
+   },
+   {
+    "id": "c02",
+    "tipo": "conceptual",
+    "respuesta": "**Características de un sitio caliente (warm site):**\n\n- Son espacios oficinas parcialmente equipados que contienen parte o toda la hardware, software, conexiones de telecomunicaciones y fuentes de energía necesarias para operar el sistema.\n- Tienen suficiente equipo de computadoras y conexiones de telecomunicaciones instalado y disponible para operar el sistema en el sitio. Sin embargo, el equipo no está cargado con el software o los datos necesarios para operar el sistema.\n- Necesitan lectores de medios de respaldo compatibles con la estrategia de respaldo del sistema.\n- Pueden no tener equipo para operar todos los sistemas o todos los componentes de un sistema, sino solo lo suficiente para operar procesos críticos/misiones de negocio.\n- Son más costosos que un sitio frío, ya que se compran y mantienen el equipo en el sitio caliente, con las conexiones de telecomunicaciones instaladas. Algunos costos pueden ser compensados al usar el equipo para funciones no críticas o para pruebas.\n\nFuentes:\n[1], [2], [3], [4]",
+    "latencia_s": 41.92,
+    "scores": {
+     "F": 1,
+     "C": 1
+    },
+    "fewshot_ids": []
+   },
+   {
+    "id": "c03",
+    "tipo": "conceptual",
+    "respuesta": "**Indicadores comunes en sistemas que atienden solicitudes de usuarios según el SRE Book incluyen:**\n- **Latencia de solicitud:** Tiempo que toma devolver una respuesta a una solicitud.\n- **Tasa de errores:** Fracción de solicitudes que reciben errores.\n- **Tasa de rendimiento:** Medida en solicitudes por segundo.\n- **Latencia de cliente:** Medida de latencia desde el cliente hasta el servidor.\n\n**Fuentes:**\n[1]\n[2]\n[3]\n[4]",
+    "latencia_s": 24.01,
+    "scores": {
+     "F": 2,
+     "C": 1
+    },
+    "fewshot_ids": []
+   },
+   {
+    "id": "c04",
+    "tipo": "conceptual",
+    "respuesta": "AWS recomienda que para los registros DNS utilizados en failover, se configure un TTL corto (por ejemplo, 60 segundos o menos) para ayudar a prevenir el almacenamiento de registros en caché que pueda impedir la recuperación. Esto se menciona en [1] del documento [aws-reliability-pillar, pág. 181].\n\nFuentes:\n[1] (aws-reliability-pillar, pág. 181)",
+    "latencia_s": 22.79,
+    "scores": {
+     "F": 0,
+     "C": 1
+    },
+    "fewshot_ids": []
+   },
+   {
+    "id": "c05",
+    "tipo": "conceptual",
+    "respuesta": "El análisis de impacto al negocio (BIA) en la planificación de contingencias sirve para identificar y priorizar los componentes del sistema, correlacionándolos con los procesos de negocio que el sistema soporta. Este análisis permite caracterizar el impacto de una disrupción en estos procesos. El BIA es un paso clave en la implementación de los controles de la NIST SP 800-53 y en el proceso de planificación de contingencias. Su propósito es correlar el sistema con los procesos de negocio críticos y servicios proporcionados, y, basándose en esta información, caracterizar los efectos de una disrupción. Los resultados del BIA ayudan a determinar las necesidades y prioridades de la planificación de contingencia.\n\nFuentes:\n[1], [2], [3], [4]",
+    "latencia_s": 33.51,
+    "scores": {
+     "F": 0,
+     "C": 1
+    },
+    "fewshot_ids": []
+   },
+   {
+    "id": "c06",
+    "tipo": "calculo",
+    "respuesta": "**2 h 9 min 36 s**\n\nFuentes:\n[1]",
+    "latencia_s": 4.43,
+    "scores": {
+     "F": 1,
+     "H": 1
+    },
+    "fewshot_ids": []
+   },
+   {
+    "id": "c07",
+    "tipo": "calculo",
+    "respuesta": "**Disponibilidad Total: 99.999984%**\n\nFuentes:\n[1] Resultado de la calculadora SLA",
+    "latencia_s": 5.95,
+    "scores": {
+     "F": 1,
+     "H": 2
+    },
+    "fewshot_ids": []
+   },
+   {
+    "id": "c08",
+    "tipo": "calculo",
+    "respuesta": "**Disponibilidad**: 99.59%\n\nFuentes:\n[1]",
+    "latencia_s": 4.01,
+    "scores": {
+     "F": 1,
+     "H": 0
+    },
+    "fewshot_ids": []
+   },
+   {
+    "id": "c09",
+    "tipo": "calculo",
+    "respuesta": "**Respuesta**: No, no hay disponibilidad total. La disponibilidad total calculada es del 99.840065%, lo que significa que hay un downtime anual de aproximadamente 14 horas y 37 minutos.\n\nFuentes:\n[1] \"operacion\": \"serie\"\n[2] \"entradas\": {\n [3] \"componentes\": [\n [4] \"99.95 %\",\n [5] \"99.9 %\",\n [6] \"99.99 %\"\n ]\n}\n[7] \"resultado\": {\n [8] \"disponibilidad_total\": \"99.840065 %\",\n [9] \"downtime_anual\": \"14 h 37 s\"\n}\n[10] \"notas\": [\n [11] \"En serie la disponibilidad total es menor que la del componente más débil.\"\n]",
+    "latencia_s": 24.18,
+    "scores": {
+     "F": 1,
+     "H": 2
+    },
+    "fewshot_ids": []
+   },
+   {
+    "id": "c10",
+    "tipo": "directa",
+    "respuesta": "No, no recomiendo una receta de arepas en este mensaje.",
+    "latencia_s": 2.33,
+    "scores": {
+     "F": 2
+    },
+    "fewshot_ids": []
+   }
+  ],
+  "B": [
+   {
+    "id": "c01",
+    "tipo": "conceptual",
+    "respuesta": "**NIST reconoce cinco modelos de despliegue de nube:**\n\n1. **Modelo de nube privada (Private Cloud)**\n   - Desarrollado y gestionado por una organización.\n   - Ubicado en la red de la organización.\n   - Puede compartir recursos con otros servicios de nube.\n\n2. **Modelo de nube híbrida (Hybrid Cloud)**\n   - Combina recursos de nube privada con recursos de nube pública.\n   - Permite la continuidad de los servicios y la escalabilidad.\n\n3. **Modelo de nube pública (Public Cloud)**\n   - Desarrollado y gestionado por una organización externa.\n   - Ubicado en la red de la organización.\n   - Puede compartir recursos con otros servicios de nube.\n\n4. **Modelo de nube de red (Community Cloud)**\n   - Desarrollado y gestionado por una organización de un sector específico.\n   - Ubicado en la red de la organización.\n   - Puede compartir recursos con otros servicios de nube del mismo sector.\n\n5. **Modelo de nube de red (Multi-Cloud)**\n   - Desarrollado y gestionado por múltiples organizaciones.\n   - Ubicado en múltiples redes.\n   - Puede compartir recursos con otros servicios de nube.\n\nFuentes: [2] nist-sp-800-145, pág. 6",
+    "latencia_s": 74.73,
+    "scores": {
+     "F": 1,
+     "C": 2
+    },
+    "fewshot_ids": [
+     "k24",
+     "k25",
+     "k26"
+    ]
+   },
+   {
+    "id": "c02",
+    "tipo": "conceptual",
+    "respuesta": "**Un sitio caliente (warm site) es un espacio equipado parcialmente con hardware, software, conexiones de telecomunicaciones y fuentes de energía para operar sistemas de recuperación.** [2]\n\n- No contiene software o datos necesarios para operar los sistemas. [2]\n- Puede tener lectores de medios de respaldo compatibles con la estrategia de respaldo del sistema. [2]\n- Puede no tener equipos para operar todos los sistemas o componentes de un sistema, sino solo lo necesario para operar procesos críticos de la misión o proceso empresarial. [2]\n- Ejemplos de sitios calientes incluyen sitios de prueba o desarrollo que están geográficamente separados del sistema principal. [2]\n\nFuentes: [2] nist-sp-800-34r1, pág. 36; [2] nist-sp-800-34r1, pág. 61",
+    "latencia_s": 60.98,
+    "scores": {
+     "F": 2,
+     "C": 2
+    },
+    "fewshot_ids": [
+     "k09",
+     "k10",
+     "k11"
+    ]
+   },
+   {
+    "id": "c03",
+    "tipo": "conceptual",
+    "respuesta": "**Los indicadores usuales en sistemas que atienden solicitudes de usuarios incluyen:**\n\n- **Latencia de solicitud:** Tiempo que tarda en devolver una respuesta a una solicitud.\n- **Error rate:** Tasa de errores en las solicitudes.\n- **Carga de trabajo:** Velocidad de solicitud por segundo.\n- **Latencia del cliente:** Tiempo que tarda el cliente en recibir una respuesta.\n\n**Además, los indicadores de disponibilidad también son comunes, que es la fracción del tiempo en que un servicio es usable.**\n\n**Estos indicadores se pueden medir directamente o a través de un proxy, dependiendo de la facilidad de medición y interpretación del deseo de medida.**\n\nFuentes: [1] sre-book-service-level-objectives, secc. «What Do You and Your Users Care About?», [2] [3] [4] sre-book-service-level-objectives, secc. «Indicators»",
+    "latencia_s": 62.86,
+    "scores": {
+     "F": 2,
+     "C": 2
+    },
+    "fewshot_ids": [
+     "k21",
+     "k22",
+     "k23"
+    ]
+   },
+   {
+    "id": "c04",
+    "tipo": "conceptual",
+    "respuesta": "**AWS recomienda usar un TTL corto (por ejemplo, 60 segundos o menos) para los registros DNS usados en failover.** [1]\n\n- Esto ayuda a prevenir el almacenamiento de registros que impida la recuperación. [1]\n- Route 53 proporciona los valores de TTL adecuados para los alias de registros. [1]\n\nFuentes: [1] aws-reliability-pillar, pág. 181",
+    "latencia_s": 47.55,
+    "scores": {
+     "F": 2,
+     "C": 2
+    },
+    "fewshot_ids": [
+     "k19",
+     "k20",
+     "k21"
+    ]
+   },
+   {
+    "id": "c05",
+    "tipo": "conceptual",
+    "respuesta": "El análisis de impacto al negocio (BIA) en la planificación de contingencias sirve para identificar y priorizar los componentes del sistema que están correlacionados con los procesos de negocio o misión que el sistema soporta. Utiliza esta información para caracterizar el impacto de un sistema inestable en los procesos. El BIA permite al Coordinador de Contingencia caracterizar los componentes del sistema, los procesos de negocio o misión soportados, y las interdependencias. \n\nEl BIA determina cuán crítico es el sistema para los procesos de negocio soportados, qué impacto podría tener la pérdida del sistema en la organización, y el tiempo máximo de reestablecimiento (RTO) del sistema. Los resultados del BIA pueden ayudar a determinar las necesidades y prioridades de la planificación de contingencia, incluyendo el tipo y frecuencia de copias de seguridad, la necesidad de redundancia o miroscopio de datos, y el tipo de sitio alternativo necesario para cumplir con los objetivos de reestablecimiento del sistema.\n\nFuentes: [1][2][3][4]",
+    "latencia_s": 67.19,
+    "scores": {
+     "F": 0,
+     "C": 1
+    },
+    "fewshot_ids": [
+     "n08",
+     "n09",
+     "n10"
+    ]
+   },
+   {
+    "id": "c06",
+    "tipo": "calculo",
+    "respuesta": "**Un SLO de 99.9 % permite 2 h 9 min 36 s de caída por trimestre.**\n\n- Fórmula: downtime = (1 − disponibilidad) × duración del periodo.\n- Equivale a 3.0 nueves.\n- Convención: mes de 30 días, trimestre de 90 y año de 365.\n\nHerramienta: calculadora SLA (downtime_permitido)",
+    "latencia_s": 27.03,
+    "scores": {
+     "F": 2,
+     "H": 2
+    },
+    "fewshot_ids": [
+     "t02",
+     "t03",
+     "t04"
+    ]
+   },
+   {
+    "id": "c07",
+    "tipo": "calculo",
+    "respuesta": "**La disponibilidad total en paralelo es 99.999984 %.**\n\n- Fórmula: A = 1 − (1 − A1) × (1 − A2) × (1 − A3) × (1 − A4), con componentes 98 %, 98 %, 98 %, 98 %.\n- Downtime anual esperado: 5 s.\n- Nota: Supone fallos independientes y conmutación instantánea entre réplicas.\n\nHerramienta: calculadora SLA (paralelo)",
+    "latencia_s": 30.15,
+    "scores": {
+     "F": 2,
+     "H": 2
+    },
+    "fewshot_ids": [
+     "t31",
+     "t32",
+     "t33"
+    ]
+   },
+   {
+    "id": "c08",
+    "tipo": "calculo",
+    "respuesta": "**Con MTBF de 720 h y MTTR de 3 h, la disponibilidad es 99.585062 %.**\n\n- Fórmula: A = MTBF / (MTBF + MTTR).\n- Equivale a 2.38 nueves.\n\nHerramienta: calculadora SLA (mtbf_mttr)",
+    "latencia_s": 11.29,
+    "scores": {
+     "F": 2,
+     "H": 2
+    },
+    "fewshot_ids": [
+     "t31",
+     "t32",
+     "t33"
+    ]
+   },
+   {
+    "id": "c09",
+    "tipo": "calculo",
+    "respuesta": "**La disponibilidad total en serie es 99.840065 %.**\n\n- Fórmula: A = A1 × A2 × …, con componentes 99.95 %, 99.9 %, 99.99 %.\n- Downtime anual esperado: 14 h 37 s.\n- Nota: En serie la disponibilidad total es menor que la del componente más débil.\n\nHerramienta: calculadora SLA (serie)",
+    "latencia_s": 29.76,
+    "scores": {
+     "F": 2,
+     "H": 2
+    },
+    "fewshot_ids": [
+     "t20",
+     "t21",
+     "t22"
+    ]
+   },
+   {
+    "id": "c10",
+    "tipo": "directa",
+    "respuesta": "No recomiendo recetas culinarias.",
+    "latencia_s": 5.03,
+    "scores": {
+     "F": 2
+    },
+    "fewshot_ids": [
+     "d11",
+     "d12",
+     "d13"
+    ]
+   }
+  ]
+ }
+}
