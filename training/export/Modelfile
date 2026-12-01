@@ -1,0 +1,12 @@
+# Modelo ajustado (QLoRA fusionado y cuantizado a Q4_K_M).
+# En el VPS:  docker compose exec ollama ollama create infra-ft -f /models/Modelfile
+FROM /models/infra-ft-q4_k_m.gguf
+
+TEMPLATE """{{ range .Messages }}<|im_start|>{{ .Role }}
+{{ .Content }}<|im_end|>
+{{ end }}<|im_start|>assistant
+"""
+PARAMETER stop "<|im_end|>"
+PARAMETER stop "<|im_start|>"
+PARAMETER temperature 0.2
+PARAMETER num_ctx 8192

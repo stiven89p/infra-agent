@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 
 import chromadb
+from chromadb.config import Settings
 
 from app import config, llm
 
@@ -19,7 +20,7 @@ class Fragmento:
 
 
 def _client():
-    return chromadb.PersistentClient(path=config.CHROMA_DIR)
+    return chromadb.PersistentClient(path=config.CHROMA_DIR, settings=Settings(anonymized_telemetry=False))
 
 
 def reset_collection():
